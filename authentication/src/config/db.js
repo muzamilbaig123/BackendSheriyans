@@ -1,7 +1,10 @@
 import mongoose from "mongoose";
-import config from "./config";
+import config from "./config.js";
 
-export const connectToDb = async () => {
+const connectToDb = async () => {
     await mongoose.connect(config.MONGO_URI)
     console.log("Database is Connected");
 }
+
+
+export default connectToDb
