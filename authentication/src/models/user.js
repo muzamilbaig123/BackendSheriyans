@@ -9,13 +9,17 @@ const userSchema = new mongoose.Schema({
   },
   email: {
     type: String,
+    unique: true,
     required: true,
     match: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
   },
-  password: {
+  passwordHash: {
     type: String,
     required: true,
   },
+  refreshToken: {
+    type: String
+  }
 });
 
 const userModel = mongoose.model("users", userSchema);
